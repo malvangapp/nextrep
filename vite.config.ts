@@ -15,7 +15,7 @@ export default defineConfig({
         name: 'NextRep',
         short_name: 'NextRep',
         description: 'Simple training log',
-        theme_color: '#111214',
+        theme_color: '#000000',
         background_color: '#111214',
         display: 'standalone',
         start_url: '/',

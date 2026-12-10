@@ -17,7 +17,9 @@
 
 * { box-sizing: border-box; }
 html, body { margin: 0; background: var(--bg); color: var(--text); }
-body { overscroll-behavior-y: none; -webkit-tap-highlight-color: transparent; }
+/* The document itself never scrolls or bounces; screens scroll inside their own containers. */
+html, body, #root { height: 100%; overflow: hidden; overscroll-behavior: none; }
+body { -webkit-tap-highlight-color: transparent; }
 button, input { font: inherit; color: inherit; }
 button { cursor: pointer; border: 0; background: none; }
 button:disabled { opacity: 0.4; cursor: default; }
@@ -181,8 +183,8 @@ select.group-select {
 
 /* Auth screens */
 .auth {
-  max-width: 420px; margin: 0 auto; min-height: 100dvh;
-  padding: calc(env(safe-area-inset-top) + 48px) 20px 32px;
+  height: 100%; overflow-y: auto; overscroll-behavior: contain;
+  padding: calc(env(safe-area-inset-top) + 48px) max(20px, calc((100% - 420px) / 2)) calc(env(safe-area-inset-bottom) + 32px);
   display: flex; flex-direction: column;
 }
 .auth-logo { width: 72px; height: 72px; border-radius: 18px; margin-bottom: 8px; }
