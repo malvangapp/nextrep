@@ -3,6 +3,7 @@ import { api, cacheUser, type User } from '../api'
 import { db, exportData, importData } from '../db'
 import { pendingCount, syncNow, useSyncStatus } from '../sync'
 import { fmtDate } from '../util'
+import { isStandalone } from '../viewport'
 
 export default function AccountScreen({ user, onLogout }: { user: User; onLogout: () => void }) {
   const logout = async () => {
@@ -30,8 +31,29 @@ export default function AccountScreen({ user, onLogout }: { user: User; onLogout
       <DataSection />
 
       <button className="danger big" onClick={logout}>Log out</button>
+      <DeviceInfo />
     </section>
   )
+}
+
+/** Small diagnostics line for layout problems on phones. */
+function DeviceInfo() {
+  const [info, setInfo] = useState('')
+  useEffect(() => {
+    const probe = document.createElement('div')
+    probe.style.cssText =
+      'position:fixed;visibility:hidden;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)'
+    document.body.appendChild(probe)
+    const cs = getComputedStyle(probe)
+    const app = document.documentElement.style.getPropertyValue('--app-h') || 'auto'
+    setInfo(
+      `Display: viewport ${innerHeight} · screen ${screen.width}×${screen.height} · app ${app} · ` +
+      `safe top ${parseInt(cs.paddingTop)} bottom ${parseInt(cs.paddingBottom)} · ` +
+      `${isStandalone() ? 'home-screen app' : 'browser'}`,
+    )
+    probe.remove()
+  }, [])
+  return <p className="muted small center device-info">{info}</p>
 }
 
 function SyncCard() {
