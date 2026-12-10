@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "nextrep",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "not_found_handling": "single-page-application",
+    // Only /api/* reaches the Worker; everything else is served as static files.
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "nextrep",
+      "database_id": "c85ce65b-eaab-4350-ae13-ee7805af7d5c",
+      "migrations_dir": "migrations"
+    }
+  ]
+}

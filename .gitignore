@@ -1,0 +1,10 @@
+node_modules
+dist
+dev-dist
+.wrangler
+*.log
+.dev.vars
+.env*
+.claude/settings.local.json
+.setup-code.txt
+*.tsbuildinfo
