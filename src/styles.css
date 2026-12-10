@@ -22,12 +22,22 @@ button, input { font: inherit; color: inherit; }
 button { cursor: pointer; border: 0; background: none; }
 button:disabled { opacity: 0.4; cursor: default; }
 
-.app { min-height: 100dvh; }
-.content {
-  max-width: 640px;
-  margin: 0 auto;
-  padding: calc(env(safe-area-inset-top) + 16px) 16px calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 24px);
+/*
+ * App shell: a fixed full-screen column. Only .content scrolls; the timer bar and
+ * tab bar are ordinary rows at the bottom. (Pinning bars with position:fixed to a
+ * scrolling document misplaces them in iOS home-screen apps until you scroll.)
+ */
+.app {
+  position: fixed; inset: 0;
+  display: flex; flex-direction: column;
+  overflow: hidden;
 }
+.content {
+  flex: 1; min-height: 0;
+  overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+  padding: calc(env(safe-area-inset-top) + 16px) 16px 24px;
+}
+.content > * { max-width: 640px; margin-left: auto; margin-right: auto; }
 
 h1 { font-size: 28px; margin: 8px 0 16px; }
 h2 { font-size: 18px; margin: 28px 0 10px; }
@@ -38,14 +48,12 @@ h3 { font-size: 16px; margin: 0; }
 
 /* Tab bar */
 .tabbar {
-  position: fixed; inset: auto 0 0 0;
+  flex-shrink: 0;
   display: flex; justify-content: space-around;
   height: calc(var(--tabbar-h) + env(safe-area-inset-bottom));
   padding-bottom: env(safe-area-inset-bottom);
-  background: rgba(17, 18, 20, 0.92);
-  backdrop-filter: blur(12px);
+  background: var(--bg);
   border-top: 1px solid var(--border);
-  z-index: 10;
 }
 .tab { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 11px; color: var(--muted); }
 .tab-icon { font-size: 18px; }
@@ -53,10 +61,8 @@ h3 { font-size: 16px; margin: 0; }
 
 /* Workout timer bar (above tab bar while a workout is active) */
 :root { --timer-h: 64px; }
-.app.has-timer .content { padding-bottom: calc(var(--tabbar-h) + var(--timer-h) + env(safe-area-inset-bottom) + 24px); }
 .timerbar {
-  position: fixed; left: 0; right: 0; z-index: 11;
-  bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom));
+  flex-shrink: 0;
   height: var(--timer-h);
   display: flex; gap: 8px; padding: 8px 12px;
   background: var(--surface); border-top: 1px solid var(--border);

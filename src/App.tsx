@@ -25,7 +25,6 @@ export default function App({ user, onLogout }: { user: User; onLogout: () => vo
 
   return (
     <div className={active ? 'app has-timer' : 'app'}>
-      {active && <TimerBar session={active} onOpen={() => setTab('train')} />}
       <main className="content">
         {tab === 'train' && <TrainScreen />}
         {tab === 'history' && <HistoryScreen onRepeat={() => setTab('train')} />}
@@ -33,6 +32,7 @@ export default function App({ user, onLogout }: { user: User; onLogout: () => vo
         {tab === 'exercises' && <ExercisesScreen />}
         {tab === 'account' && <AccountScreen user={user} onLogout={onLogout} />}
       </main>
+      {active && <TimerBar session={active} onOpen={() => setTab('train')} />}
       <nav className="tabbar">
         {TABS.map((t) => (
           <button
