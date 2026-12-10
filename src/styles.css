@@ -20,9 +20,9 @@ html, body { margin: 0; background: var(--bg); color: var(--text); }
 /* The document itself never scrolls or bounces; screens scroll inside their own containers. */
 html, body, #root { height: 100%; overflow: hidden; overscroll-behavior: none; }
 /* --app-h = the height iOS actually draws (see src/viewport.ts), else 100%. */
-/* Briefly scrollable at launch so iOS resizes a too-short home-screen web view. */
-html.vp-nudge, html.vp-nudge body, html.vp-nudge #root { height: auto; overflow: visible; }
-html.vp-nudge body { min-height: calc(100vh + 2px); }
+/* iPhone home-screen app: document kept scrolled by 1px so iOS keeps the full screen (src/viewport.ts). */
+html.vp-pin, html.vp-pin body, html.vp-pin #root { height: auto; overflow: visible; }
+html.vp-pin body { min-height: calc(100vh + 120px); }
 body { -webkit-tap-highlight-color: transparent; }
 button, input { font: inherit; color: inherit; }
 button { cursor: pointer; border: 0; background: none; }

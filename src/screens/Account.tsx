@@ -3,7 +3,7 @@ import { api, cacheUser, type User } from '../api'
 import { db, exportData, importData } from '../db'
 import { pendingCount, syncNow, useSyncStatus } from '../sync'
 import { fmtDate } from '../util'
-import { isStandalone, nudgeLog } from '../viewport'
+import { isStandalone, viewportLog } from '../viewport'
 
 export default function AccountScreen({ user, onLogout }: { user: User; onLogout: () => void }) {
   const logout = async () => {
@@ -51,7 +51,7 @@ function DeviceInfo() {
       `Display: viewport ${innerHeight} · visual ${vv} · screen ${screen.width}×${screen.height} · app ${app} · ` +
       `safe top ${parseInt(cs.paddingTop)} bottom ${parseInt(cs.paddingBottom)} · ` +
       `${isStandalone() ? 'home-screen app' : 'browser'}` +
-      (nudgeLog.length ? ` · nudge ${nudgeLog.join(', ')}` : ''),
+      (viewportLog.length ? ` · ${viewportLog.join(', ')} · scrollY ${Math.round(scrollY)}` : ''),
     )
     probe.remove()
   }, [])
